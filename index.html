@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>Liceo Statale "Coluccio Salutati" — Iscrizioni 2027/2028 e Quadri Orari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Moderne style tokens */
+      --background: #f4ecdc;
+      --surface-container-low: #fbf6ea;
+      --surface-container: #e9dcc0;
+      --surface-container-high: #e0cfaa;
+
+      --on-surface: #2b2a26;
+      --on-surface-variant: #55524a;
+
+      --outline: #2b2a26;
+      --outline-variant: #d9cdb3;
+
+      --primary: #1f6f6b;
+      --on-primary: #ffffff;
+      --primary-container: #bcd9d2;
+      --on-primary-container: #17504d;
+      --secondary: #ad431b;
+      --tertiary: #e0a526;
+      --error: #9a1f3a;
+      --on-error: #ffffff;
+
+      --data-1: #1f6f6b;
+      --data-2: #d9572b;
+      --data-3: #a87710;
+      --data-4: #6b4a2e;
+      --data-context: #a39880;
+
+      --font-headline: 'DM Serif Display', serif;
+      --font-body: 'Lexend', sans-serif;
+      --font-label: 'Lexend', sans-serif;
+
+      --rounded: 9999px;
+      --rounded-lg: 2.25rem 0.5rem 2.25rem 0.5rem;
+      --rounded-full: 9999px;
+
+      --ink-border: 2px solid var(--outline);
+      --hairline-border: 1px solid var(--outline-variant);
+      --leaf-mirror: 0.5rem 2.25rem 0.5rem 2.25rem;
+      --orb-r: 2.5rem;
+      --orb-r-small: 1.85rem;
+      --orb-clearance: 10.5rem;
+      --orbs:
+        radial-gradient(circle at calc(100% - 4.25rem) 4.6rem, color-mix(in srgb, var(--data-2) 90%, transparent) var(--orb-r-small), transparent calc(var(--orb-r-small) + 1px)),
+        radial-gradient(circle at calc(100% - 6.3rem) 3.7rem, color-mix(in srgb, var(--primary) 85%, transparent) var(--orb-r), transparent calc(var(--orb-r) + 1px)),
+        radial-gradient(circle at calc(100% - 8.9rem) 4.5rem, var(--tertiary) var(--orb-r), transparent calc(var(--orb-r) + 1px));
+
+      /* Derived semantic & tint tokens */
+      --mustard-wash: color-mix(in srgb, var(--tertiary) 45%, var(--background));
+      --mustard-wash-soft: color-mix(in srgb, var(--tertiary) 24%, var(--background));
+      --sage-wash-soft: color-mix(in srgb, var(--primary-container) 55%, var(--background));
+      --positive: #1f6f6b;
+      --warning: #a87710;
+      --focus: #1f6f6b;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.35rem + 3.6vw, 4.15rem);
+      --headline-size: clamp(1.65rem, 1.15rem + 1.9vw, 2.45rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      max-width: 18ch;
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: clamp(1.3rem, 1.15rem + 0.65vw, 1.65rem);
+      line-height: 1.15;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .accent-word {
+      color: var(--secondary);
+    }
+
+    .kicker-stamp {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--primary);
+      max-width: 58ch;
+      line-height: 1.45;
+    }
+
+    /* Title block with multiplied orbs */
+    .title-block {
+      background-color: var(--background);
+      background-image: var(--orbs);
+      background-blend-mode: multiply;
+      background-repeat: no-repeat;
+      padding: var(--space-xl) var(--space-lg) var(--space-lg) 0;
+      border-bottom: var(--ink-border);
+    }
+
+    .title-block > * {
+      padding-inline-end: var(--orb-clearance);
+    }
+
+    .title-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-inline-end: 0;
+    }
+
+    /* Pills, chips, buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border: var(--ink-border);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary:hover {
+      background: var(--on-surface);
+      border-color: var(--on-surface);
+    }
+
+    .btn-tertiary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-tertiary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .chip-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--hairline-border);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .nav-pill:hover {
+      background: var(--surface-container);
+    }
+
+    /* Section framing */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Moderne Leaf cards */
+    .leaf {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--mustard-wash);
+      color: var(--on-surface);
+    }
+
+    .leaf-mirror {
+      border-radius: var(--leaf-mirror);
+      background: var(--primary-container);
+    }
+
+    .leaf-cream {
+      background: var(--surface-container-low);
+    }
+
+    /* Section 1: Piattaforma Unica & Enrollment */
+    .unica-hero-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .unica-window-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .window-dates {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.18;
+      color: var(--on-surface);
+    }
+
+    .url-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    .url-text {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--primary);
+      word-break: break-all;
+    }
+
+    .copy-feedback {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    .enrollment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .enrollment-card {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .enrollment-card:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+      background: var(--primary-container);
+    }
+
+    .card-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--rounded);
+      background: var(--on-surface);
+      color: var(--background);
+      font-size: 0.875rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Section 2 & Section 4: Sober reference blocks */
+    .sober-section {
+      background: var(--surface-container-low);
+      border: var(--hairline-border);
+      border-top: 2px solid var(--outline-variant);
+      border-radius: 0.5rem;
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .sober-header {
+      display: grid;
+      gap: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+
+    .sober-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      color: var(--on-surface);
+    }
+
+    .sober-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .sober-subcard {
+      background: var(--background);
+      border: var(--hairline-border);
+      border-radius: 0.5rem;
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .sober-subcard h3 {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .ordered-clean {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .ordered-clean strong {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .sober-details {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+
+    .sober-details summary {
+      cursor: pointer;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--primary);
+      padding: var(--space-xs) 0;
+      list-style-position: inside;
+    }
+
+    .sober-details summary:hover {
+      color: var(--secondary);
+    }
+
+    .details-body {
+      margin-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .reference-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-border);
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    .reference-url {
+      color: var(--primary);
+      word-break: break-all;
+      font-weight: 500;
+    }
+
+    /* Section 3: Main Central Explorer for the 3 Tracks */
+    .tracks-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .track-card {
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-in-out);
+    }
+
+    .track-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .track-card[data-track="scientifico"] {
+      background: var(--primary-container);
+      border-radius: var(--rounded-lg);
+    }
+
+    .track-card[data-track="sportivo"] {
+      background: var(--mustard-wash);
+      border-radius: var(--leaf-mirror);
+    }
+
+    .track-card[data-track="les"] {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+    }
+
+    .track-card.is-selected {
+      box-shadow: inset 0 0 0 2px var(--outline);
+    }
+
+    .track-card-top {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .track-hours-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 25%, transparent);
+    }
+
+    .figure-serif {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .explorer-panel {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--ink-border);
+    }
+
+    .tab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .tab-pill:hover {
+      background: var(--surface-container);
+    }
+
+    .tab-pill.active {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+
+    .controls-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: end;
+      justify-content: space-between;
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .filter-pill:hover {
+      background: var(--surface-container);
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Visual hour distribution bar */
+    .viz-card {
+      background: var(--background);
+      border: var(--hairline-border);
+      border-radius: 0.75rem;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .viz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .stacked-bar {
+      display: flex;
+      width: 100%;
+      height: 2.25rem;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--ink-border);
+      background: var(--surface-container);
+    }
+
+    .bar-segment {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-primary);
+      font-variant-numeric: tabular-nums;
+      transition: width var(--dur-short) var(--ease-out);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .seg-hum { background: var(--data-1); }
+    .seg-sci { background: var(--data-2); }
+    .seg-soc { background: var(--data-3); }
+    .seg-mot { background: var(--data-4); }
+
+    .viz-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    .legend-swatch {
+      width: 0.875rem;
+      height: 0.875rem;
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    /* Timetable table */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--ink-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9375rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      border-bottom: var(--ink-border);
+      white-space: nowrap;
+    }
+
+    thead th.num-col,
+    tbody td.num-col,
+    tfoot td.num-col {
+      text-align: center;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--outline-variant);
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+      cursor: pointer;
+    }
+
+    tbody tr:hover {
+      background: var(--mustard-wash-soft);
+    }
+
+    tbody tr.is-active-row {
+      background: var(--mustard-wash);
+    }
+
+    tbody tr.is-dimmed {
+      opacity: 0.4;
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .subject-name {
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .area-dot {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    .col-highlight {
+      background: var(--mustard-wash-soft);
+      font-weight: 600;
+    }
+
+    tfoot tr {
+      border-top: var(--ink-border);
+      border-bottom: var(--ink-border);
+      background: var(--surface-container);
+      font-weight: 600;
+    }
+
+    tfoot td {
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .subject-detail-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--sage-wash-soft);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    .footnotes-list {
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Comparison table & chart */
+    .compare-bars {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .compare-track-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .compare-track-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      border-top: var(--ink-border);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .unica-hero-band {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .title-block {
+        background-image: none;
+        padding-top: var(--space-lg);
+      }
+      .title-block > * {
+        padding-inline-end: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .explorer-panel,
+      .sober-section {
+        padding: var(--space-md);
+      }
+      .leaf {
+        padding: var(--space-md);
+      }
+      thead th, tbody td, tfoot td {
+        padding: var(--space-xs) var(--space-sm);
+        font-size: 0.875rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER / OPENING TITLE BLOCK -->
+    <header class="title-block">
+      <span class="kicker-stamp">Liceo Statale “Coluccio Salutati” · Montecatini Terme</span>
+      <h1>Iscrizioni 2027/2028 e <span class="accent-word">indirizzi</span> di studio</h1>
+      <p class="subhead" style="margin-top: var(--space-md);">
+        Le indicazioni operative per presentare la domanda su Piattaforma Unica e i quadri orari completi dei tre percorsi liceali.
+      </p>
+      <nav class="quick-nav" aria-label="Sezioni della pagina">
+        <a class="nav-pill" href="#iscrizioni">1. Piattaforma Unica</a>
+        <a class="nav-pill" href="#criteri">2. Criteri di ammissione</a>
+        <a class="nav-pill" href="#indirizzi">3. I 3 indirizzi e quadri orari</a>
+        <a class="nav-pill" href="#documentazione-sportivo">4. Documenti Indirizzo Sportivo</a>
+      </nav>
+    </header>
+
+    <!-- SEZIONE 1: PIATTAFORMA UNICA & INFORMAZIONI SULLE ISCRIZIONI -->
+    <section id="iscrizioni" class="section-block reveal" aria-labelledby="titolo-iscrizioni">
+      <div class="section-header">
+        <span class="label-voice">Sezione 01 · Iscrizioni online</span>
+        <h2 id="titolo-iscrizioni">Presentazione della domanda su Piattaforma <span class="accent-word">Unica</span></h2>
+      </div>
+
+      <div class="unica-hero-band">
+        <div class="leaf unica-window-card">
+          <div style="display: grid; gap: var(--space-sm);">
+            <span class="chip" style="justify-self: start;">Anno scolastico 2027/2028</span>
+            <p class="window-dates">Dalle ore 8:00 del 12 gennaio 2027 alle ore 20:00 del 16 febbraio 2027</p>
+            <p>
+              Le domande di iscrizione alle classi prime si presentano esclusivamente online all’interno della finestra ministeriale tramite la <strong>Piattaforma Unica</strong>.
+            </p>
+          </div>
+          <div style="display: grid; gap: var(--space-xs);">
+            <span class="label-voice">Portale ufficiale iscrizioni</span>
+            <div class="url-box">
+              <span class="url-text" id="url-unica">https://unica.istruzione.gov.it/portale/it/orientamento/iscrizioni</span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="copyTextValue('url-unica', 'feedback-unica')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copia indirizzo
+              </button>
+            </div>
+            <span class="copy-feedback" id="feedback-unica" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="leaf leaf-mirror" style="display: grid; gap: var(--space-md); align-content: center;">
+          <span class="label-voice">Promemoria per le famiglie</span>
+          <h3>Un unico canale per inviare e seguire la domanda</h3>
+          <p>
+            Dopo l’invio, lo stato della pratica resta sempre consultabile su Piattaforma Unica. Gli aggiornamenti principali raggiungono le famiglie direttamente via <strong>email</strong> e attraverso le notifiche dell’<strong>app IO</strong>.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+            <span class="chip">1 domanda per alunno</span>
+            <span class="chip chip-soft">Notifiche email e app IO</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="enrollment-grid">
+        <article class="leaf enrollment-card">
+          <div class="card-eyebrow">
+            <span class="label-voice">Finestra temporale</span>
+            <span class="step-badge">1</span>
+          </div>
+          <h3>Date e orari ufficiali</h3>
+          <p>Le iscrizioni per l’a.s. 2027/2028 aprono alle <strong>8:00 del 12 gennaio 2027</strong> e chiudono alle <strong>20:00 del 16 febbraio 2027</strong>.</p>
+        </article>
+
+        <article class="leaf enrollment-card">
+          <div class="card-eyebrow">
+            <span class="label-voice">Regola di invio</span>
+            <span class="step-badge">2</span>
+          </div>
+          <h3>Una sola domanda</h3>
+          <p>Per ogni alunno si presenta <strong>una sola domanda</strong> di iscrizione, indicando l’indirizzo scelto presso il Liceo.</p>
+        </article>
+
+        <article class="leaf enrollment-card">
+          <div class="card-eyebrow">
+            <span class="label-voice">Monitoraggio iter</span>
+            <span class="step-badge">3</span>
+          </div>
+          <h3>Piattaforma Unica, email e app IO</h3>
+          <p>L’intero iter può essere seguito su Piattaforma Unica; le notifiche di avanzamento arrivano via <strong>email</strong> e tramite l’<strong>app IO</strong>.</p>
+        </article>
+
+        <article class="leaf enrollment-card">
+          <div class="card-eyebrow">
+            <span class="label-voice">Assistenza dedicata</span>
+            <span class="step-badge">4</span>
+          </div>
+          <h3>Supporto dalla scuola</h3>
+          <p>Le famiglie prive di strumentazione adeguata possono chiedere <strong>supporto alla segreteria del Liceo</strong> in Via Marconi 71 (sportello.orientamento@liceosalutati.it).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEZIONE 2: CRITERI GENERALI DI AMMISSIONE ALLE CLASSI PRIME (SOBRIA) -->
+    <section id="criteri" class="sober-section reveal" aria-labelledby="titolo-criteri">
+      <div class="sober-header">
+        <span class="label-voice">Sezione 02 · Regolamento PTOF 2025–2028</span>
+        <h2 class="sober-title" id="titolo-criteri">Criteri generali di ammissione alle classi prime</h2>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+          Le domande sono accolte entro il limite dei posti disponibili (D.P.R. 81/2009), in base alle risorse d’organico e alla capienza delle aule. In caso di esubero, si applica l’ordine di precedenza deliberato dal Consiglio di Istituto.
+        </p>
+      </div>
+
+      <div class="sober-columns">
+        <div class="sober-subcard">
+          <h3>Liceo Scientifico ordinario e Liceo Economico-Sociale</h3>
+          <ol class="ordered-clean">
+            <li><strong>Inclusione:</strong> studenti con disabilità (Legge 104/1992), con riserva di un posto per classe.</li>
+            <li><strong>Merito scolastico:</strong> media delle valutazioni intermedie della 3ª classe secondaria di I grado (Italiano, Storia, Matematica, Scienze naturali e Inglese).</li>
+            <li><strong>Territorialità (residenza):</strong> viciniorietà della residenza dello studente alla scuola, a partire dalla Valdinievole.</li>
+            <li><strong>Consiglio orientativo</strong> espresso dalla scuola secondaria di I grado.</li>
+            <li><strong>Famiglia:</strong> fratelli o sorelle iscritti e frequentanti il Liceo nel corrente anno scolastico.</li>
+            <li><strong>Territorialità (lavoro):</strong> viciniorietà del luogo di lavoro di almeno un genitore, a partire dalla Valdinievole.</li>
+          </ol>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            In caso di ulteriore parità si procede al sorteggio residuale. Le graduatorie restano valide fino al 31 gennaio; le iscrizioni tardive sono collocate in coda.
+          </p>
+        </div>
+
+        <div class="sober-subcard">
+          <h3>Liceo Scientifico a indirizzo Sportivo</h3>
+          <ol class="ordered-clean">
+            <li><strong>Inclusione:</strong> studenti con disabilità (Legge 104/1992), con riserva di un posto per classe.</li>
+            <li><strong>Crediti sportivi:</strong> curriculum sportivo svolto nel triennio precedente l’iscrizione (in caso di parità, precedenza al tesseramento federale).</li>
+            <li><strong>Merito scolastico:</strong> media delle valutazioni intermedie della 3ª classe nelle cinque discipline indicate.</li>
+            <li><strong>Territorialità (residenza):</strong> viciniorietà della residenza dello studente a partire dalla Valdinievole.</li>
+            <li><strong>Consiglio orientativo</strong> espresso dalla scuola secondaria di I grado.</li>
+            <li><strong>Famiglia:</strong> fratelli o sorelle iscritti e frequentanti il Liceo.</li>
+            <li><strong>Territorialità (lavoro):</strong> viciniorietà del luogo di lavoro di almeno un genitore.</li>
+          </ol>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            In caso di ulteriore parità si ricorre al sorteggio. Per l’indirizzo sportivo è previsto un contributo integrativo annuale di € 30,00 per istruttori qualificati o convenzioni presso impianti esterni.
+          </p>
+        </div>
+      </div>
+
+      <details class="sober-details">
+        <summary>Disposizioni aggiuntive (compagno di classe, seconda lingua, trasferimenti)</summary>
+        <div class="details-body">
+          <p><strong>Scelta del compagno di classe:</strong> può essere espressa una sola preferenza; viene presa in considerazione solo se reciproca, senza possibilità di modifica dopo l’invio della domanda.</p>
+          <p><strong>Seconda lingua comunitaria (gestione domande eccedenti):</strong> in caso di esubero si contatteranno le famiglie per concordare la riassegnazione, escludendo alunni con L. 104/1992, con DSA/BES certificati, gemelli, fratelli frequentanti sulla stessa lingua e alunni con genitore madrelingua.</p>
+          <p><strong>Trasferimenti in corso d’anno:</strong> accolti entro i limiti di capienza delle classi e previo parere del consiglio di classe; ai sensi della L. 164 del 30 ottobre 2025, per il primo biennio la richiesta è possibile entro il 31 gennaio.</p>
+        </div>
+      </details>
+
+      <div class="reference-inline">
+        <div>
+          <span class="label-voice" style="display: block;">Pagina ufficiale del Liceo sui criteri di ammissione</span>
+          <span class="reference-url" id="url-criteri-1">https://liceosalutati.it/la-scuola/le-carte/91-01-criteri-per-liscrizione-alle-classi-prime</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--space-sm);">
+          <span class="copy-feedback" id="feedback-criteri-1" aria-live="polite"></span>
+          <button type="button" class="btn btn-tertiary btn-sm" onclick="copyTextValue('url-criteri-1', 'feedback-criteri-1')">Copia indirizzo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 3: SEZIONE CENTRALE PRINCIPALE — I 3 INDIRIZZI E I QUADRI ORARI -->
+    <section id="indirizzi" class="section-block reveal" aria-labelledby="titolo-indirizzi">
+      <div class="section-header">
+        <span class="label-voice">Sezione 03 · Offerta formativa e piani di studio</span>
+        <h2 id="titolo-indirizzi">I tre indirizzi e i quadri <span class="accent-word">orari</span></h2>
+        <p>
+          Seleziona un indirizzo per esaminare il quadro orario completo sui cinque anni, filtrare le aree disciplinari o confrontare i tre percorsi affiancati. I quadri riportano l’ordinamento nazionale vigente (27 ore settimanali al primo biennio, 30 ore al triennio).
+        </p>
+      </div>
+
+      <!-- 3 Track Overview Cards -->
+      <div class="tracks-overview" role="region" aria-label="Panoramica dei tre indirizzi">
+        <button type="button" class="leaf track-card is-selected" data-track="scientifico" onclick="selectTrack('scientifico', true)">
+          <div class="track-card-top">
+            <span class="label-voice">D.P.R. 89/2010 · Allegato F</span>
+            <h3>Liceo Scientifico</h3>
+            <p style="font-size: 0.9375rem;">
+              Formazione equilibrata tra cultura umanistica e scientifica: <strong>Latino</strong> per tutto il quinquennio, <strong>Matematica</strong> (5 ore al biennio con informatica), Fisica, Scienze naturali e Disegno e storia dell’arte.
+            </p>
+          </div>
+          <div class="track-hours-row">
+            <span class="figure-serif">27 / 30</span>
+            <span style="font-size: 0.875rem; font-weight: 500;">ore settimanali · 12 discipline</span>
+          </div>
+        </button>
+
+        <button type="button" class="leaf track-card" data-track="sportivo" onclick="selectTrack('sportivo', true)">
+          <div class="track-card-top">
+            <span class="label-voice">D.P.R. 52/2013 · Allegato A</span>
+            <h3>Liceo Scientifico Sportivo</h3>
+            <p style="font-size: 0.9375rem;">
+              Approfondisce le scienze motorie e sportive e il diritto ed economia dello sport. Potenzia <strong>Scienze naturali</strong> nel biennio; non prevede Latino né Disegno e storia dell’arte.
+            </p>
+          </div>
+          <div class="track-hours-row">
+            <span class="figure-serif">27 / 30</span>
+            <span style="font-size: 0.875rem; font-weight: 500;">ore settimanali · 12 discipline</span>
+          </div>
+        </button>
+
+        <button type="button" class="leaf track-card" data-track="les" onclick="selectTrack('les', true)">
+          <div class="track-card-top">
+            <span class="label-voice">D.P.R. 89/2010 · Allegato G</span>
+            <h3>Scienze Umane – Economico Sociale</h3>
+            <p style="font-size: 0.9375rem;">
+              Centralità di <strong>Scienze umane</strong>, <strong>Diritto ed economia politica</strong> e <strong>due lingue straniere</strong> per tutti i cinque anni, integrate da Matematica, Fisica e Storia dell’arte.
+            </p>
+          </div>
+          <div class="track-hours-row">
+            <span class="figure-serif">27 / 30</span>
+            <span style="font-size: 0.875rem; font-weight: 500;">ore settimanali · 14 discipline</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Interactive Timetable Explorer -->
+      <div class="explorer-panel" id="explorer-panel">
+        <div class="tab-row" role="tablist" aria-label="Selettore indirizzo o confronto">
+          <button type="button" role="tab" aria-selected="true" class="tab-pill active" id="tab-scientifico" onclick="selectTrack('scientifico', false)">Liceo Scientifico</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-pill" id="tab-sportivo" onclick="selectTrack('sportivo', false)">Scientifico Sportivo</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-pill" id="tab-les" onclick="selectTrack('les', false)">Economico-Sociale</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-pill" id="tab-confronto" onclick="selectTrack('confronto', false)">Confronta i 3 indirizzi</button>
+        </div>
+
+        <!-- Single-track view container -->
+        <div id="single-track-view" style="display: grid; gap: var(--space-lg);">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-md);">
+            <div style="display: grid; gap: var(--space-xs);">
+              <span class="label-voice" id="track-norm-label">Riferimento normativo: D.P.R. 15 marzo 2010, n. 89, Allegato F</span>
+              <h3 id="track-active-title">Liceo Scientifico — Quadro orario settimanale</h3>
+            </div>
+            <span class="chip" id="track-total-chip">144 ore cumulative (5 anni)</span>
+          </div>
+
+          <div class="controls-strip">
+            <div class="control-group">
+              <span class="label-voice">Evidenzia anno di corso</span>
+              <div class="filter-pills" role="group" aria-label="Selezione anno di corso">
+                <button type="button" class="filter-pill active" data-year="all" onclick="setYearFilter('all')">Tutti (I–V)</button>
+                <button type="button" class="filter-pill" data-year="0" onclick="setYearFilter(0)">I (27h)</button>
+                <button type="button" class="filter-pill" data-year="1" onclick="setYearFilter(1)">II (27h)</button>
+                <button type="button" class="filter-pill" data-year="2" onclick="setYearFilter(2)">III (30h)</button>
+                <button type="button" class="filter-pill" data-year="3" onclick="setYearFilter(3)">IV (30h)</button>
+                <button type="button" class="filter-pill" data-year="4" onclick="setYearFilter(4)">V (30h)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="label-voice">Filtra area disciplinare</span>
+              <div class="filter-pills" role="group" aria-label="Filtro area disciplinare">
+                <button type="button" class="filter-pill active" data-area="all" onclick="setAreaFilter('all')">Tutte</button>
+                <button type="button" class="filter-pill" data-area="hum" onclick="setAreaFilter('hum')">Umanistica e lingue</button>
+                <button type="button" class="filter-pill" data-area="sci" onclick="setAreaFilter('sci')">Matematica e scienze</button>
+                <button type="button" class="filter-pill" data-area="soc" onclick="setAreaFilter('soc')">Giuridico-sociale</button>
+                <button type="button" class="filter-pill" data-area="mot" onclick="setAreaFilter('mot')">Motoria, arte e rel.</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Area distribution bar -->
+          <div class="viz-card">
+            <div class="viz-header">
+              <span style="font-weight: 500;" id="viz-title">Ripartizione delle ore settimanali per area (quinquennio completo: 144 ore)</span>
+              <span class="label-voice" id="viz-subtitle">Valori in ore settimanali sommate</span>
+            </div>
+            <div class="stacked-bar" id="area-stacked-bar" aria-label="Ripartizione percentuale per area disciplinare"></div>
+            <div class="viz-legend" id="area-legend"></div>
+          </div>
+
+          <!-- Timetable table -->
+          <div class="table-wrap">
+            <table aria-label="Quadro orario settimanale">
+              <thead>
+                <tr>
+                  <th scope="col">Disciplina</th>
+                  <th scope="col" class="num-col" id="th-y0">I</th>
+                  <th scope="col" class="num-col" id="th-y1">II</th>
+                  <th scope="col" class="num-col" id="th-y2">III</th>
+                  <th scope="col" class="num-col" id="th-y3">IV</th>
+                  <th scope="col" class="num-col" id="th-y4">V</th>
+                  <th scope="col" class="num-col">5 anni</th>
+                </tr>
+              </thead>
+              <tbody id="timetable-body"></tbody>
+              <tfoot id="timetable-foot"></tfoot>
+            </table>
+          </div>
+
+          <!-- Selected discipline readout -->
+          <div class="subject-detail-strip" id="subject-detail-strip">
+            <div style="display: grid; gap: var(--space-xs);">
+              <span class="label-voice" id="detail-area-label">Dettaglio disciplina (seleziona una riga della tabella)</span>
+              <strong id="detail-subject-name">Lingua e letteratura italiana</strong>
+              <span style="font-size: 0.9375rem; color: var(--on-surface-variant);" id="detail-subject-note">Presente in tutti e cinque gli anni con 4 ore settimanali.</span>
+            </div>
+            <span class="chip" id="detail-subject-hours">20 ore su 5 anni</span>
+          </div>
+
+          <div class="footnotes-list" id="track-footnotes"></div>
+        </div>
+
+        <!-- Comparison view container -->
+        <div id="compare-view" style="display: none; gap: var(--space-lg);">
+          <div style="display: grid; gap: var(--space-xs);">
+            <span class="label-voice">Vista comparativa · Ordinamento nazionale</span>
+            <h3>Confronto tra i tre indirizzi (ore complessive nel quinquennio)</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Tutti e tre i percorsi prevedono <strong>27 ore settimanali</strong> nel primo biennio e <strong>30 ore</strong> nel triennio (144 ore settimanali cumulative su cinque anni), ma cambiano profondamente nella distribuzione delle materie.
+            </p>
+          </div>
+
+          <div class="viz-card">
+            <div class="viz-header">
+              <span style="font-weight: 500;">Peso delle aree disciplinari sui 5 anni (su 144 ore cumulative)</span>
+              <span class="label-voice">Confronto diretto</span>
+            </div>
+            <div class="compare-bars" id="compare-bars"></div>
+            <div class="viz-legend" id="compare-legend"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table aria-label="Confronto quadri orari tra i tre indirizzi">
+              <thead>
+                <tr>
+                  <th scope="col">Disciplina</th>
+                  <th scope="col" class="num-col">Scientifico</th>
+                  <th scope="col" class="num-col">Sportivo</th>
+                  <th scope="col" class="num-col">Economico-Sociale</th>
+                </tr>
+              </thead>
+              <tbody id="compare-table-body"></tbody>
+              <tfoot>
+                <tr>
+                  <td>Totale ore settimanali (biennio / triennio)</td>
+                  <td class="num-col">27 / 30 (144)</td>
+                  <td class="num-col">27 / 30 (144)</td>
+                  <td class="num-col">27 / 30 (144)</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 4: IN FONDO ALLA PAGINA — DOCUMENTAZIONE LICEO SCIENTIFICO SPORTIVO (SOBRIA) -->
+    <section id="documentazione-sportivo" class="sober-section reveal" aria-labelledby="titolo-doc-sportivo">
+      <div class="sober-header">
+        <span class="label-voice">Sezione 04 · Allegati per l’indirizzo sportivo</span>
+        <h2 class="sober-title" id="titolo-doc-sportivo">Documentazione richiesta per il Liceo Scientifico Sportivo</h2>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+          Per perfezionare l’iscrizione online alla classe prima del Liceo Scientifico a indirizzo Sportivo ed essere inseriti nella graduatoria di ammissione, è richiesta la presentazione dei seguenti documenti secondo le indicazioni e le scadenze della segreteria scolastica.
+        </p>
+      </div>
+
+      <ol class="ordered-clean" style="gap: var(--space-sm);">
+        <li>
+          <strong>Dichiarazione della Società (Modulo Allegato 1):</strong> compilata e controfirmata dal Presidente della ASD, SSRL, EPS o Associazione Culturale attestante il curriculum sportivo del richiedente (documento in originale).
+        </li>
+        <li>
+          <strong>Curriculum Sportivo (Modulo Allegato A):</strong> dichiarazione delle attività sportive compilata esclusivamente sul modulo dedicato da chi esercita la responsabilità genitoriale.
+        </li>
+        <li>
+          <strong>Eventuale autocertificazione integrativa:</strong> redatta in carta libera (con tutti i dati del sottoscrittore) da chi esercita la responsabilità genitoriale per eventi, luoghi, rappresentative o raduni non direttamente organizzati dalle associazioni di appartenenza (documento in originale).
+        </li>
+        <li>
+          <strong>Libretto sanitario medico-sportivo:</strong> copia delle pagine al completo attestante le visite mediche effettuate e congrue ai periodi sportivi indicati nelle dichiarazioni societarie.
+        </li>
+        <li>
+          <strong>In alternativa per attività non agonistica (punto 4-bis):</strong> certificazione medica attestante l’idoneità relativa a tutti i periodi dichiarati, in originale oppure in copia autenticata dallo stesso medico dichiarante.
+        </li>
+      </ol>
+
+      <div class="reference-inline">
+        <div>
+          <span class="label-voice" style="display: block;">Moduli e pagina ufficiale di riferimento</span>
+          <span class="reference-url" id="url-criteri-2">https://liceosalutati.it/la-scuola/le-carte/91-01-criteri-per-liscrizione-alle-classi-prime</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--space-sm);">
+          <span class="copy-feedback" id="feedback-criteri-2" aria-live="polite"></span>
+          <button type="button" class="btn btn-tertiary btn-sm" onclick="copyTextValue('url-criteri-2', 'feedback-criteri-2')">Copia indirizzo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div style="display: grid; gap: var(--space-xs);">
+          <strong style="color: var(--on-surface);">Liceo Statale “Coluccio Salutati”</strong>
+          <span>Via Marconi, 71 · 51016 Montecatini Terme (PT)</span>
+          <span>Tel. 0572 78186 · ptps03000x@istruzione.it · sportello.orientamento@liceosalutati.it</span>
+        </div>
+        <div style="display: grid; gap: var(--space-xs);">
+          <strong style="color: var(--on-surface);">Fonti documentali di riferimento</strong>
+          <span>PTOF 2025–2028 — Criteri generali di ammissione alle classi prime; Documentazione per l’iscrizione al Liceo Scientifico Sportivo; Quadri orari nazionali (D.P.R. 89/2010 Allegati F e G; D.P.R. 52/2013 Allegato A).</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const TRACKS = {
+      scientifico: {
+        name: `Liceo Scientifico — Quadro orario settimanale`,
+        norm: `Riferimento normativo: D.P.R. 15 marzo 2010, n. 89, Allegato F`,
+        footnotes: [
+          `* Con informatica al primo biennio.`,
+          `** Biologia, Chimica e Scienze della Terra.`,
+          `Nota: le ore indicate sono settimanali; il quadro rappresenta l’ordinamento nazionale e non eventuali potenziamenti o curvature deliberate dalla singola scuola.`
+        ],
+        subjects: [
+          { name: `Lingua e letteratura italiana`, area: `hum`, hours: [4, 4, 4, 4, 4], note: `Disciplina comune a tutti gli indirizzi con 4 ore settimanali per tutto il quinquennio.` },
+          { name: `Lingua e cultura latina`, area: `hum`, hours: [3, 3, 3, 3, 3], note: `Caratterizzante del Liceo Scientifico ordinario (3 ore settimanali dal I al V anno).` },
+          { name: `Lingua e cultura straniera`, area: `hum`, hours: [3, 3, 3, 3, 3], note: `Una lingua straniera per 3 ore settimanali lungo l’intero quinquennio.` },
+          { name: `Storia e geografia`, area: `hum`, hours: [3, 3, 0, 0, 0], note: `Insegnamento unitario nel primo biennio (3 ore settimanali).` },
+          { name: `Storia`, area: `hum`, hours: [0, 0, 2, 2, 2], note: `Prosegue nel secondo biennio e quinto anno con 2 ore settimanali.` },
+          { name: `Filosofia`, area: `hum`, hours: [0, 0, 3, 3, 3], note: `Nel Liceo Scientifico ordinario dispone di 3 ore settimanali nel triennio.` },
+          { name: `Matematica*`, area: `sci`, hours: [5, 5, 4, 4, 4], note: `* Con informatica al primo biennio (5 ore settimanali al I e II anno, 4 ore al triennio).` },
+          { name: `Fisica`, area: `sci`, hours: [2, 2, 3, 3, 3], note: `Presente fin dal I anno (2 ore al biennio, 3 ore al triennio).` },
+          { name: `Scienze naturali**`, area: `sci`, hours: [2, 2, 3, 3, 3], note: `** Biologia, Chimica e Scienze della Terra (2 ore al biennio, 3 ore al triennio).` },
+          { name: `Disegno e storia dell’arte`, area: `mot`, hours: [2, 2, 2, 2, 2], note: `Presente con 2 ore settimanali per tutti i cinque anni.` },
+          { name: `Scienze motorie e sportive`, area: `mot`, hours: [2, 2, 2, 2, 2], note: `2 ore settimanali in ogni anno del quinquennio.` },
+          { name: `Religione cattolica o attività alternative`, area: `mot`, hours: [1, 1, 1, 1, 1], note: `1 ora settimanale per tutto il percorso.` }
+        ]
+      },
+      sportivo: {
+        name: `Liceo Scientifico Sportivo — Quadro orario settimanale`,
+        norm: `Riferimento normativo: D.P.R. 5 marzo 2013, n. 52, Allegato A`,
+        footnotes: [
+          `* Con informatica al primo biennio.`,
+          `** Biologia, Chimica e Scienze della Terra.`,
+          `Nota: le ore indicate sono settimanali; il quadro rappresenta l’ordinamento nazionale e non eventuali potenziamenti o curvature deliberate dalla singola scuola.`
+        ],
+        subjects: [
+          { name: `Lingua e letteratura italiana`, area: `hum`, hours: [4, 4, 4, 4, 4], note: `Disciplina comune a tutti gli indirizzi con 4 ore settimanali per tutto il quinquennio.` },
+          { name: `Lingua e cultura straniera`, area: `hum`, hours: [3, 3, 3, 3, 3], note: `Una lingua straniera per 3 ore settimanali dal I al V anno.` },
+          { name: `Storia e geografia`, area: `hum`, hours: [3, 3, 0, 0, 0], note: `Insegnamento unitario nel primo biennio (3 ore settimanali).` },
+          { name: `Storia`, area: `hum`, hours: [0, 0, 2, 2, 2], note: `2 ore settimanali nel triennio finale.` },
+          { name: `Filosofia`, area: `hum`, hours: [0, 0, 2, 2, 2], note: `2 ore settimanali nel secondo biennio e quinto anno.` },
+          { name: `Matematica*`, area: `sci`, hours: [5, 5, 4, 4, 4], note: `* Con informatica al primo biennio (5 ore settimanali al I e II anno, 4 ore al triennio).` },
+          { name: `Fisica`, area: `sci`, hours: [2, 2, 3, 3, 3], note: `2 ore al biennio e 3 ore al triennio, come nello Scientifico ordinario.` },
+          { name: `Scienze naturali**`, area: `sci`, hours: [3, 3, 3, 3, 3], note: `** Biologia, Chimica e Scienze della Terra potenziate a 3 ore fin dal primo biennio.` },
+          { name: `Diritto ed economia dello sport`, area: `soc`, hours: [0, 0, 3, 3, 3], note: `Disciplina specifica dell’indirizzo sportivo: 3 ore settimanali nel triennio.` },
+          { name: `Scienze motorie e sportive`, area: `mot`, hours: [3, 3, 3, 3, 3], note: `Potenziate a 3 ore settimanali in tutti e cinque gli anni.` },
+          { name: `Discipline sportive`, area: `mot`, hours: [3, 3, 2, 2, 2], note: `Specifiche dell’indirizzo sportivo: 3 ore nel biennio e 2 ore nel triennio.` },
+          { name: `Religione cattolica o attività alternative`, area: `mot`, hours: [1, 1, 1, 1, 1], note: `1 ora settimanale per tutto il percorso.` }
+        ]
+      },
+      les: {
+        name: `Scienze Umane (opz. Economico-Sociale) — Quadro orario settimanale`,
+        norm: `Riferimento normativo: D.P.R. 15 marzo 2010, n. 89, Allegato G`,
+        footnotes: [
+          `* Antropologia, metodologia della ricerca, psicologia e sociologia.`,
+          `** Con informatica al primo biennio.`,
+          `*** Scienze della Terra, Biologia e Chimica nel primo biennio.`,
+          `Nota: le ore indicate sono settimanali; il quadro rappresenta l’ordinamento nazionale e non eventuali potenziamenti o curvature deliberate dalla singola scuola.`
+        ],
+        subjects: [
+          { name: `Lingua e letteratura italiana`, area: `hum`, hours: [4, 4, 4, 4, 4], note: `4 ore settimanali in tutti e cinque gli anni.` },
+          { name: `Storia e geografia`, area: `hum`, hours: [3, 3, 0, 0, 0], note: `3 ore settimanali nel primo biennio.` },
+          { name: `Storia`, area: `hum`, hours: [0, 0, 2, 2, 2], note: `2 ore settimanali nel triennio.` },
+          { name: `Filosofia`, area: `hum`, hours: [0, 0, 2, 2, 2], note: `2 ore settimanali nel triennio.` },
+          { name: `Scienze umane*`, area: `soc`, hours: [3, 3, 3, 3, 3], note: `* Antropologia, metodologia della ricerca, psicologia e sociologia (3 ore per tutto il quinquennio).` },
+          { name: `Diritto ed economia politica`, area: `soc`, hours: [3, 3, 3, 3, 3], note: `Caratterizzante dell’opzione economico-sociale: 3 ore settimanali dal I al V anno.` },
+          { name: `Lingua e cultura straniera 1`, area: `hum`, hours: [3, 3, 3, 3, 3], note: `Prima lingua straniera (3 ore settimanali per 5 anni).` },
+          { name: `Lingua e cultura straniera 2`, area: `hum`, hours: [3, 3, 3, 3, 3], note: `Seconda lingua straniera comunitaria (3 ore settimanali per 5 anni).` },
+          { name: `Matematica**`, area: `sci`, hours: [3, 3, 3, 3, 3], note: `** Con informatica al primo biennio (3 ore settimanali per 5 anni).` },
+          { name: `Fisica`, area: `sci`, hours: [0, 0, 2, 2, 2], note: `2 ore settimanali nel secondo biennio e quinto anno.` },
+          { name: `Scienze naturali***`, area: `sci`, hours: [2, 2, 0, 0, 0], note: `*** Scienze della Terra, Biologia e Chimica nel primo biennio (2 ore settimanali).` },
+          { name: `Storia dell’arte`, area: `mot`, hours: [0, 0, 2, 2, 2], note: `2 ore settimanali nel secondo biennio e quinto anno.` },
+          { name: `Scienze motorie e sportive`, area: `mot`, hours: [2, 2, 2, 2, 2], note: `2 ore settimanali in ogni anno.` },
+          { name: `Religione cattolica o attività alternative`, area: `mot`, hours: [1, 1, 1, 1, 1], note: `1 ora settimanale in ogni anno.` }
+        ]
+      }
+    };
+
+    const AREAS = {
+      hum: { label: `Umanistica e lingue`, className: `seg-hum`, colorVar: `var(--data-1)` },
+      sci: { label: `Matematica e scienze`, className: `seg-sci`, colorVar: `var(--data-2)` },
+      soc: { label: `Giuridico-economica e scienze umane`, className: `seg-soc`, colorVar: `var(--data-3)` },
+      mot: { label: `Motoria, arte e religione`, className: `seg-mot`, colorVar: `var(--data-4)` }
+    };
+
+    const COMPARE_SUBJECTS = [
+      { name: `Lingua e letteratura italiana`, area: `hum`, sci: `4h · (20)`, spo: `4h · (20)`, les: `4h · (20)` },
+      { name: `Lingua e cultura latina`, area: `hum`, sci: `3h · (15)`, spo: `–`, les: `–` },
+      { name: `Lingua e cultura straniera 1`, area: `hum`, sci: `3h · (15)`, spo: `3h · (15)`, les: `3h · (15)` },
+      { name: `Lingua e cultura straniera 2`, area: `hum`, sci: `–`, spo: `–`, les: `3h · (15)` },
+      { name: `Storia e geografia (biennio) + Storia (triennio)`, area: `hum`, sci: `3h / 2h · (12)`, spo: `3h / 2h · (12)`, les: `3h / 2h · (12)` },
+      { name: `Filosofia (triennio)`, area: `hum`, sci: `3h · (9)`, spo: `2h · (6)`, les: `2h · (6)` },
+      { name: `Scienze umane (antrop., psic., sociol., metod.)`, area: `soc`, sci: `–`, spo: `–`, les: `3h · (15)` },
+      { name: `Diritto ed economia politica`, area: `soc`, sci: `–`, spo: `–`, les: `3h · (15)` },
+      { name: `Diritto ed economia dello sport (triennio)`, area: `soc`, sci: `–`, spo: `3h · (9)`, les: `–` },
+      { name: `Matematica (con informatica al biennio)`, area: `sci`, sci: `5h / 4h · (22)`, spo: `5h / 4h · (22)`, les: `3h · (15)` },
+      { name: `Fisica`, area: `sci`, sci: `2h / 3h · (13)`, spo: `2h / 3h · (13)`, les: `triennio 2h · (6)` },
+      { name: `Scienze naturali (Biologia, Chimica, Sc. Terra)`, area: `sci`, sci: `2h / 3h · (13)`, spo: `3h · (15)`, les: `biennio 2h · (4)` },
+      { name: `Disegno e storia dell’arte / Storia dell’arte`, area: `mot`, sci: `2h · (10)`, spo: `–`, les: `triennio 2h · (6)` },
+      { name: `Scienze motorie e sportive`, area: `mot`, sci: `2h · (10)`, spo: `3h · (15)`, les: `2h · (10)` },
+      { name: `Discipline sportive`, area: `mot`, sci: `–`, spo: `3h / 2h · (12)`, les: `–` },
+      { name: `Religione cattolica o attività alternative`, area: `mot`, sci: `1h · (5)`, spo: `1h · (5)`, les: `1h · (5)` }
+    ];
+
+    let currentTrack = `scientifico`;
+    let currentYear = `all`;
+    let currentArea = `all`;
+    let selectedSubjectIndex = 0;
+
+    function sumArray(arr) {
+      return arr.reduce((acc, v) => acc + v, 0);
+    }
+
+    function selectTrack(trackId, scrollToPanel) {
+      currentTrack = trackId;
+      selectedSubjectIndex = 0;
+
+      // Update overview cards
+      document.querySelectorAll('.track-card').forEach(card => {
+        card.classList.toggle('is-selected', card.dataset.track === trackId);
+      });
+
+      // Update tab pills
+      const tabIds = [`scientifico`, `sportivo`, `les`, `confronto`];
+      tabIds.forEach(id => {
+        const tab = document.getElementById(`tab-${id}`);
+        if (tab) {
+          const isActive = id === trackId;
+          tab.classList.toggle('active', isActive);
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+      });
+
+      const singleView = document.getElementById('single-track-view');
+      const compareView = document.getElementById('compare-view');
+      if (!singleView || !compareView) return;
+
+      if (trackId === `confronto`) {
+        singleView.style.display = `none`;
+        compareView.style.display = `grid`;
+        renderCompareView();
+      } else {
+        compareView.style.display = `none`;
+        singleView.style.display = `grid`;
+        renderSingleTrack();
+      }
+
+      if (scrollToPanel) {
+        const panel = document.getElementById('explorer-panel');
+        if (panel) {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function setYearFilter(yearVal) {
+      currentYear = yearVal;
+      document.querySelectorAll('[data-year]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.year === String(yearVal));
+      });
+      renderSingleTrack();
+    }
+
+    function setAreaFilter(areaVal) {
+      currentArea = areaVal;
+      document.querySelectorAll('[data-area]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.area === areaVal);
+      });
+      renderSingleTrack();
+    }
+
+    function selectSubjectRow(idx) {
+      selectedSubjectIndex = idx;
+      renderSingleTrack();
+    }
+
+    function renderSingleTrack() {
+      const track = TRACKS[currentTrack];
+      if (!track) return;
+
+      const normLabel = document.getElementById('track-norm-label');
+      const activeTitle = document.getElementById('track-active-title');
+      if (normLabel) normLabel.textContent = track.norm;
+      if (activeTitle) activeTitle.textContent = track.name;
+
+      // Update column header highlight
+      for (let y = 0; y < 5; y++) {
+        const th = document.getElementById(`th-y${y}`);
+        if (th) th.classList.toggle('col-highlight', currentYear === y);
+      }
+
+      // Compute area totals for selected year or 5-year span
+      const areaTotals = { hum: 0, sci: 0, soc: 0, mot: 0 };
+      let grandTotal = 0;
+      track.subjects.forEach(subj => {
+        const hrs = currentYear === `all` ? sumArray(subj.hours) : subj.hours[currentYear];
+        areaTotals[subj.area] += hrs;
+        grandTotal += hrs;
+      });
+
+      const vizTitle = document.getElementById('viz-title');
+      const yearNames = [`I anno`, `II anno`, `III anno`, `IV anno`, `V anno`];
+      if (vizTitle) {
+        vizTitle.textContent = currentYear === `all`
+          ? `Ripartizione delle ore settimanali per area (quinquennio completo: ${grandTotal} ore)`
+          : `Ripartizione delle ore settimanali nel ${yearNames[currentYear]} (${grandTotal} ore settimanali)`;
+      }
+
+      const stackedBar = document.getElementById('area-stacked-bar');
+      const legend = document.getElementById('area-legend');
+      if (stackedBar && legend) {
+        stackedBar.innerHTML = ``;
+        legend.innerHTML = ``;
+        Object.keys(AREAS).forEach(areaKey => {
+          const val = areaTotals[areaKey];
+          if (val <= 0) return;
+          const pct = Math.round((val / grandTotal) * 100);
+          const seg = document.createElement('div');
+          seg.className = `bar-segment ${AREAS[areaKey].className}`;
+          seg.style.width = `${(val / grandTotal) * 100}%`;
+          seg.title = `${AREAS[areaKey].label}: ${val} ore (${pct}%)`;
+          seg.textContent = pct >= 12 ? `${pct}%` : ``;
+          stackedBar.appendChild(seg);
+
+          const item = document.createElement('div');
+          item.className = `legend-item`;
+          item.innerHTML = `<span class="legend-swatch" style="background:${AREAS[areaKey].colorVar};"></span><span><strong>${AREAS[areaKey].label}:</strong> ${val}h (${pct}%)</span>`;
+          legend.appendChild(item);
+        });
+      }
+
+      // Render table rows
+      const tbody = document.getElementById('timetable-body');
+      const tfoot = document.getElementById('timetable-foot');
+      if (!tbody || !tfoot) return;
+
+      tbody.innerHTML = ``;
+      const yearTotals = [0, 0, 0, 0, 0];
+
+      track.subjects.forEach((subj, idx) => {
+        const totalSubj = sumArray(subj.hours);
+        subj.hours.forEach((h, y) => { yearTotals[y] += h; });
+
+        const tr = document.createElement('tr');
+        const matchesArea = currentArea === `all` || subj.area === currentArea;
+        if (!matchesArea) tr.classList.add('is-dimmed');
+        if (idx === selectedSubjectIndex) tr.classList.add('is-active-row');
+        tr.onclick = function() { selectSubjectRow(idx); };
+
+        let cellsHtml = `<td><div class="subject-name"><span class="area-dot" style="background:${AREAS[subj.area].colorVar};"></span><span>${subj.name}</span></div></td>`;
+        subj.hours.forEach((h, y) => {
+          const highlightCls = currentYear === y ? ` col-highlight` : ``;
+          cellsHtml += `<td class="num-col${highlightCls}">${h > 0 ? h : `–`}</td>`;
+        });
+        cellsHtml += `<td class="num-col"><strong>${totalSubj}</strong></td>`;
+        tr.innerHTML = cellsHtml;
+        tbody.appendChild(tr);
+      });
+
+      let footHtml = `<tr><td>Totale ore settimanali</td>`;
+      yearTotals.forEach((tot, y) => {
+        const highlightCls = currentYear === y ? ` col-highlight` : ``;
+        footHtml += `<td class="num-col${highlightCls}">${tot}</td>`;
+      });
+      footHtml += `<td class="num-col">${sumArray(yearTotals)}</td></tr>`;
+      tfoot.innerHTML = footHtml;
+
+      // Update detail strip
+      const activeSubj = track.subjects[selectedSubjectIndex] || track.subjects[0];
+      const detailArea = document.getElementById('detail-area-label');
+      const detailName = document.getElementById('detail-subject-name');
+      const detailNote = document.getElementById('detail-subject-note');
+      const detailHours = document.getElementById('detail-subject-hours');
+
+      if (detailArea) detailArea.textContent = `Area: ${AREAS[activeSubj.area].label}`;
+      if (detailName) detailName.textContent = activeSubj.name;
+      if (detailNote) detailNote.textContent = activeSubj.note;
+      if (detailHours) detailHours.textContent = `${sumArray(activeSubj.hours)} ore su 5 anni`;
+
+      // Footnotes
+      const footnotesEl = document.getElementById('track-footnotes');
+      if (footnotesEl) {
+        footnotesEl.innerHTML = track.footnotes.map(f => `<span>${f}</span>`).join(``);
+      }
+    }
+
+    function renderCompareView() {
+      const compareBars = document.getElementById('compare-bars');
+      const compareLegend = document.getElementById('compare-legend');
+      const compareBody = document.getElementById('compare-table-body');
+      if (!compareBars || !compareLegend || !compareBody) return;
+
+      const trackLabels = [
+        { id: `scientifico`, label: `Liceo Scientifico` },
+        { id: `sportivo`, label: `Liceo Scientifico Sportivo` },
+        { id: `les`, label: `Scienze Umane – Economico Sociale` }
+      ];
+
+      compareBars.innerHTML = ``;
+      trackLabels.forEach(t => {
+        const totals = { hum: 0, sci: 0, soc: 0, mot: 0 };
+        TRACKS[t.id].subjects.forEach(s => {
+          totals[s.area] += sumArray(s.hours);
+        });
+        const row = document.createElement('div');
+        row.className = `compare-track-row`;
+        let segmentsHtml = ``;
+        Object.keys(AREAS).forEach(areaKey => {
+          const val = totals[areaKey];
+          if (val <= 0) return;
+          const pct = Math.round((val / 144) * 100);
+          segmentsHtml += `<div class="bar-segment ${AREAS[areaKey].className}" style="width:${(val / 144) * 100}%;" title="${AREAS[areaKey].label}: ${val} ore">${val}h</div>`;
+        });
+        row.innerHTML = `
+          <div class="compare-track-label">
+            <span>${t.label}</span>
+            <span style="color:var(--on-surface-variant);">144 ore complessive</span>
+          </div>
+          <div class="stacked-bar">${segmentsHtml}</div>
+        `;
+        compareBars.appendChild(row);
+      });
+
+      compareLegend.innerHTML = Object.keys(AREAS).map(areaKey =>
+        `<div class="legend-item"><span class="legend-swatch" style="background:${AREAS[areaKey].colorVar};"></span><span>${AREAS[areaKey].label}</span></div>`
+      ).join(``);
+
+      compareBody.innerHTML = COMPARE_SUBJECTS.map(item => `
+        <tr>
+          <td><div class="subject-name"><span class="area-dot" style="background:${AREAS[item.area].colorVar};"></span><span>${item.name}</span></div></td>
+          <td class="num-col">${item.sci}</td>
+          <td class="num-col">${item.spo}</td>
+          <td class="num-col">${item.les}</td>
+        </tr>
+      `).join(``);
+    }
+
+    function copyTextValue(sourceId, feedbackId) {
+      const sourceEl = document.getElementById(sourceId);
+      const feedbackEl = document.getElementById(feedbackId);
+      if (!sourceEl) return;
+      const text = sourceEl.textContent.trim();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          if (feedbackEl) feedbackEl.textContent = `Indirizzo copiato negli appunti.`;
+        }).catch(function() {
+          fallbackCopyText(text, feedbackEl);
+        });
+      } else {
+        fallbackCopyText(text, feedbackEl);
+      }
+    }
+
+    function fallbackCopyText(text, feedbackEl) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'absolute';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        if (feedbackEl) feedbackEl.textContent = `Indirizzo copiato negli appunti.`;
+      } catch (e) {
+        if (feedbackEl) feedbackEl.textContent = `Seleziona e copia l’indirizzo mostrato.`;
+      }
+      document.body.removeChild(temp);
+    }
+
+    function initScrollReveal() {
+      const targets = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach(el => observer.observe(el));
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderSingleTrack();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
